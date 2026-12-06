@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 3: NeetCode のメモ置き場（Git 管理）と提出の差分同期
@@ -113,3 +113,9 @@ difficulty: Easy
 
 - **実行主体**: メインエージェント。同期ロジックは小さいので委任しない。
 - **TODO化**: (1) `neetcode-notes/` の規約（AGENTS.md・README.md）と lint、(2) `neetlog.py` の同期と `check`、(3) 一時ディレクトリでの状態の表の全行の確認、(4) 実データで初回同期して `git diff` を確かめ、ドキュメント更新と `just lint`。コミットは (4) の後に1回し、push とルートの参照更新まで行う。
+
+## 実行中に判明した変更
+
+- `> 同期` の通知行は、マーカー直下ではなく `コード:` のリンク行の下に置く（リンク行が引用の続きとして通知に吸い込まれて表示されるため）。leet の `submissions.md` と `neetcode-notes/AGENTS.md` もこの形
+- 雛形の見出しはスラッグからの仮の名前。初回同期の後、14 問の問題名と `difficulty` を NeetCode API の値で手で埋めた
+- 一覧（`neetcode-notes/README.md`）は `nc-index:start`〜`end` の間を同期のたびに各メモから作り直す（行を足すだけでなく、見出し・難易度・最終提出日の変化も反映するため）
