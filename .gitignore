@@ -7,3 +7,5 @@ desktop.ini
 .idea/
 # Python
 __pycache__/
+
+temp/
