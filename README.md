@@ -14,7 +14,7 @@
 git clone --recurse-submodules https://github.com/seiwan-org/engineer-learn.git
 ```
 
-clone 済みでサブモジュールが空なら `git submodule update --init` を実行する。サブモジュールはそれぞれ独立したリポジトリなので、1つだけ使うならそのリポジトリを直接 clone してもよい。
+clone 済みでサブモジュールが空なら `git submodule update --init --recursive` を実行する（leet の中にもサブモジュールがある）。サブモジュールはそれぞれ独立したリポジトリなので、1つだけ使うならそのリポジトリを直接 clone してもよい。
 
 作業は `concepts/` などのフォルダをエディタやエージェントで直接開いて行う。ルール（`AGENTS.md`）・スキル（`.claude/skills/`）・検査（`just lint`）はすべてサブモジュールの中にある。
 
