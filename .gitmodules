@@ -7,3 +7,6 @@
 [submodule "leet"]
 	path = leet
 	url = https://github.com/seiwan-org/leet.git
+[submodule "zenn"]
+	path = zenn
+	url = https://github.com/seiwan-org/zenn.git

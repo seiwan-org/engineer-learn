@@ -7,6 +7,7 @@
 | [concepts](https://github.com/seiwan-org/concepts) | 技術の概念 | 解説を読む・書く（`knowledge/`）、短期メモ（`scratch/`） | [concepts/README.md](concepts/README.md) |
 | [design](https://github.com/seiwan-org/design) | 設計判断（system / code） | 完成設計を読む（`reading/{system,code}/`）、お題に自由回答して AI のフィードバックを受ける（`practice/{system,code}/`・Git 外の `workspace/`） | [design/README.md](design/README.md) |
 | [leet](https://github.com/seiwan-org/leet) | アルゴリズム（LeetCode, Python） | 問題を解いて講評を受ける（Git 外の `problems/`）、残す解法を `solutions/` へ | [leet/README.md](leet/README.md) |
+| [zenn](https://github.com/seiwan-org/zenn) | 技術記事（Zenn 形式、Zenn との連携は切ってあり公開されない） | 記事を書く（`articles/`）、記事用の資料・検証コード（`resources/`） | [zenn/README.md](zenn/README.md) |
 
 ## 使い始める
 
@@ -16,7 +17,7 @@ git clone --recurse-submodules https://github.com/seiwan-org/engineer-learn.git
 
 clone 済みでサブモジュールが空なら `git submodule update --init --recursive` を実行する（leet の中にもサブモジュールがある）。サブモジュールはそれぞれ独立したリポジトリなので、1つだけ使うならそのリポジトリを直接 clone してもよい。
 
-作業は `concepts/` などのフォルダをエディタやエージェントで直接開いて行う。ルール（`AGENTS.md`）・スキル（`.claude/skills/`）・検査（`just lint`）はすべてサブモジュールの中にある。
+作業は `concepts/` などのフォルダをエディタやエージェントで直接開いて行う。ルール（`AGENTS.md`）・スキル（`.claude/skills/`）・検査（`just lint`）はすべてサブモジュールの中にある（zenn はルールを `CLAUDE.md` に持ち、下の「共通する約束」の対象外）。
 
 ## 3つに共通する約束
 
@@ -33,6 +34,6 @@ clone 済みでサブモジュールが空なら `git submodule update --init --
 
 | パス | 中身 |
 | --- | --- |
-| `concepts/`・`design/`・`leet/` | サブモジュール |
+| `concepts/`・`design/`・`leet/`・`zenn/` | サブモジュール |
 | [plans/](plans/AGENTS.md) | リポジトリをまたぐ作業（再編など）の実装プラン。1つのサブモジュール内で済む作業のプランはそのサブモジュールの `plans/` に置く |
 | [AGENTS.md](AGENTS.md) | ルートで作業するエージェント向けのルール（サブモジュールの更新手順など） |
