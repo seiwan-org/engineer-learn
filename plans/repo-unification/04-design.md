@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 4: design の再編（読み物と練習の分離、自由回答＋AI フィードバック）
@@ -63,6 +63,16 @@ design/
 | `spotlights/*.md` | お題部分 → `practice/{slug}.md`（frontmatter `focus: Azure Service Bus` のように掘る部品を書く）、答え → `workspace/{slug}/answer.md` | 練習の一種として統合 |
 | `docs/` | concepts `knowledge/{分野}/{トピック}/` | やること 4。`QA.md` も含めて移す |
 | `README.md`「次の題材」 | `practice/README.md` | お題の候補として |
+
+## 実行中に判明した変更
+
+- **walkthroughs の「問い」は残した。** 本文末尾の質問集（`Q01`〜）は `## 問い` として本文に残し（チェックボックスと「読み方」「進捗」節は削除）、本文中の `(→ Qxx)` はそのまま有効にした。`## 学習者の答え`（質問への AI の回答）は Git 管理の `reading/{slug}/QA.md` に移した（読み物への質問と回答は共有物）。派生への質問は見出しに `(aws)` を付けて同じ QA.md に入れた。
+- **builds に対話の経緯は無かった。** 2題材とも本文は完成した設計だけだったので、全文を `01-design.md` にし、`workspace/` へ移すものは無かった。組み立て途中の `ec-order-processing`（AI が書いた要件の叩き台のみ）は、お題として `practice/ec-order-processing.md` に書き直した。
+- **quiz・spotlights の扱い:** spotlights の「掘る部品」の資料と、quiz・spotlights の設問・ヒントは、どちらも `<details>` に畳んでお題に残した。spotlights の slug はファイル名のまま、quiz は `-problem` を外した。お題の中の `resource/*.md` への言及（元からこのリポジトリに無いファイル）はそのまま残した。
+- **docs の移動先:** `postgresql` → `concepts/knowledge/db/postgres-overview`、`redis` → `db/redis-internals`、`valkey` → `db/valkey`、`infra/ecs/task` → 新分野 `infra/ecs-task`。既存の `redis-basics`・`postgres-*` とは対象が違うので新トピックにし、README から相互リンクした。中身が空の `QA.md` 3つは移さず、Redis の `QA.md` だけ残すため concepts の規約・lint に `QA.md` を追加した。design の読み物へのリンクは別リポジトリなので「design リポジトリの `reading/...`」という文字に替えた。
+- **作成者の日付:** 既存ファイルの `created` は、design フォルダへ複製された日（ファイル作成日時）の 2026-11-26、`updated` は 2026-12-06。
+- lint は予定に加え、トップフォルダの限定・お題に回答欄の見出しを置かないこと・`workspace/` へのリンク禁止も検査する。
+- コミット: design `8b1d299`・`34ad6ef`・`ed21f1c`・`49e072e`・`c9c6dc7`・`fde8ac7`、concepts `879c750`（push は未実施）。両リポジトリで `just lint` エラー0、共通ベースライン節は concepts と同文（diff で確認）。
 
 ## 読むべきファイル・実行推奨Grep
 
