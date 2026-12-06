@@ -9,7 +9,7 @@ status: implementing-in-progress
 - [x] [Step 2: ライブチケット販売サービス（seiwan・11/21）](02-live-ticket-sales.md)
 - [x] [Step 3: アンケート抽選システム（se4ki6・11/21）](03-survey-lottery.md)
 - [x] [Step 4: 会議室予約（seiwan・11/28）](04-meeting-room-booking.md)
-- [ ] [Step 5: ユーザー管理アプリ（se4ki6・11/28）](05-user-role-admin.md)
+- [x] [Step 5: ユーザー管理アプリ（se4ki6・11/28）](05-user-role-admin.md)
 - [ ] [Step 6: 仕上げ（一覧・検査・temp の片付け）](06-finish.md)
 
 # 最近解いた設計問題を design に取り込む
