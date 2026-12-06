@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step 4: 会議室予約（seiwan・2026-11-28）
@@ -57,3 +57,9 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。
 - **TODO化**: お題＋回答＋画像＋一覧を design で1コミット、ルートで参照更新を1コミット。
+
+## 実行中に判明した変更
+
+- 2026-12-06: 回答のファイル名は `2026-11-28-lambda-postgres.md`。講評の「PostgreSQL公式ドキュメントの会議室予約例」は `https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-CONSTRAINT`（8.17.10 Constraints on Ranges の `room_reservation` の例）と確かめ、振り返りの「関連」に添えた。
+- 2026-12-06: ER 図の列の型は Mermaid の書式上必要なので置き、元のメモに無いことを `補足（AI）` に書いた。
+- 2026-12-06: 挿絵1枚（`img/overlapping-bookings.webp`、13KB、$0.0083）。design コミット `bbe888f`。

@@ -8,7 +8,7 @@ status: implementing-in-progress
 - [x] [Step 1: 画像の置き場所を決め、imagegen-cli スキルを design に入れる](01-image-rules-and-skill.md)
 - [x] [Step 2: ライブチケット販売サービス（seiwan・11/21）](02-live-ticket-sales.md)
 - [x] [Step 3: アンケート抽選システム（se4ki6・11/21）](03-survey-lottery.md)
-- [ ] [Step 4: 会議室予約（seiwan・11/28）](04-meeting-room-booking.md)
+- [x] [Step 4: 会議室予約（seiwan・11/28）](04-meeting-room-booking.md)
 - [ ] [Step 5: ユーザー管理アプリ（se4ki6・11/28）](05-user-role-admin.md)
 - [ ] [Step 6: 仕上げ（一覧・検査・temp の片付け）](06-finish.md)
 
