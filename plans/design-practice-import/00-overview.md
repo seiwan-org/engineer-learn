@@ -6,7 +6,7 @@ status: implementing-in-progress
 ## 実装ステータス
 
 - [x] [Step 1: 画像の置き場所を決め、imagegen-cli スキルを design に入れる](01-image-rules-and-skill.md)
-- [ ] [Step 2: ライブチケット販売サービス（seiwan・11/21）](02-live-ticket-sales.md)
+- [x] [Step 2: ライブチケット販売サービス（seiwan・11/21）](02-live-ticket-sales.md)
 - [ ] [Step 3: アンケート抽選システム（se4ki6・11/21）](03-survey-lottery.md)
 - [ ] [Step 4: 会議室予約（seiwan・11/28）](04-meeting-room-booking.md)
 - [ ] [Step 5: ユーザー管理アプリ（se4ki6・11/28）](05-user-role-admin.md)
@@ -56,7 +56,7 @@ Step 1 が Step 2〜5 の前提（画像の置き場所と lint）。Step 2〜5 
 | 回答の構成図は元画像を見て Mermaid に描き直す。元画像は持ち込まない | 共通ベースライン 6（図は Mermaid）と依頼（画像はそのまま使わない）。Mermaid なら差分が読め、後から直せる |
 | 講評・レビュー指摘（画像の赤字・レビュー指摘欄・会議室予約の AI 講評）は回答の「振り返り」に要約する | answers/AGENTS.md の書式。日付ごとのやり取りは持ち込まず、問いの形にする |
 | 新しく作る画像は「構造」ではなく「印象」を伝える挿絵にし、文字は描かせない。構造は Mermaid が担う | diagram スキル（画像は概念のイメージ向け）と imagegen-cli スキル（画像に文字を描かせない）。1問最大2枚、役に立たない問題は0枚 |
-| `img/` に置けるのは画像・同名のサイドカー `.json`・`batch` の仕様 `.yaml` だけ。縮小版 `*.preview.*` は `.gitignore` で除外。参照されない画像は lint が警告する（Step 1 で決定） | サイドカーは `batch` の作り直し判定とプロンプト・費用の記録に使う（Step 6 の費用集計も使う）。縮小版は確認用 |
+| `img/` に置けるのは画像・同名のサイドカー `.json`・`batch` の仕様 `.yaml` だけ。縮小版 `*.preview.*` は `.gitignore` で除外。参照されない画像は lint が警告する（Step 1 で決定）。lint は縮小版がディスクにあるだけでエラーにするので、見た目を確かめたら消す（Step 2 で判明） | サイドカーは `batch` の作り直し判定とプロンプト・費用の記録に使う（Step 6 の費用集計も使う）。縮小版は確認用 |
 | 画像の置き場所は回答・読み物側の `img/`（`answers/{scale}/{slug}/img/`・`reading/{scale}/{slug}/img/`）。`practice/` には置かない | 挿絵は答えの方向を示しがちで、お題に置くとネタバレになる。お題は1ファイルの形を崩さない |
 
 ## 変更/新規ファイル一覧

@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step 2: ライブチケット販売サービス（seiwan・2026-11-21）
@@ -61,3 +61,9 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。模範解答画像の読み起こしだけ新規のサブエージェント（`general-purpose`）に任せ、テキストで受け取る。
 - **TODO化**: お題＋回答＋模範解答＋画像＋一覧を design で1コミット、ルートで参照更新を1コミット。
+
+## 実行中に判明した変更
+
+- 2026-12-06: 回答のファイル名は仮の `2026-11-21-lambda-dynamodb.md` のまま確定。模範解答は `reading/` に `README.md`・`01-design.md`・`QA.md`（面接官の深掘り8問）で置いた。挿絵は1枚（`answers/.../img/sale-rush.webp`、$0.0082）。
+- 2026-12-06: `imagegen` の縮小版 `*.preview.jpg` は `.gitignore` 済みでも `just lint` がエラーにする。確認後に消す（overview の決定事項に追記。Step 3〜5 も同じ）。
+- 2026-12-06: 模範解答の図は Webhook の矢印が「API Gateway → 外部決済」向きだったが、本文（署名検証済み Webhook）に合わせて「外部決済 → Webhook 専用 API Gateway」に直した。図の API Gateway から DynamoDB へ伸びる意図不明の線は描かなかった。容量試算の計算式（400 読み・12,000 WCU）は図に無く、AWS ドキュメントで確かめて補った。design コミット `f92cdcb`。
