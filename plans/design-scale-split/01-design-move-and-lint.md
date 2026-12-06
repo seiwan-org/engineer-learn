@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 1: design のファイルを system / code へ移し、lint を追従させる
@@ -68,3 +68,7 @@ design リポジトリで、お題・読み物を `system/`・`code/` の下へ 
 
 - **実行主体**: メインエージェント。
 - **TODO化**: 「移動＋リンク修正＋一覧」「lint_repo.py」「AGENTS.md のパスの規約」の3項目。`just lint` が通った時点で design で1コミットにまとめる。
+
+## 実行中に判明した変更
+
+- lint: `practice/{scale}/` の AGENTS.md・CLAUDE.md はお題の検査から外した（置き場所のエラーは `check_rule_files` が出すので、重複エラーを1件にするため）。`answers/README.md` は表が空なので規模の節は作らず「最初の回答を足すときに作る」と1段落にした。詳細は [progress/01-design-results.md](progress/01-design-results.md)。

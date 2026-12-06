@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 2: design の役割と system / code の定義をルール・README・スキルに書く
@@ -54,3 +54,7 @@ design の役割を「システム設計」から「設計判断の練習」に�
 
 - **実行主体**: メインエージェント。
 - **TODO化**: 「AGENTS.md・README」「practice・reading の AGENTS.md」「スキル3つ」の3項目。`just lint` を通して design で1コミット。コミット後、design の push をユーザーに確認する。
+
+## 実行中に判明した変更
+
+- code の追加課題は既存の表に行を足さず、表の下に code 向けの別表を置いた（列が system と重なるため）。design `f6feddb`・`3e08963`（「規模で分けるのは practice・answers・reading、workspace は分けない」と明記）。詳細は [progress/02-design-results.md](progress/02-design-results.md)。

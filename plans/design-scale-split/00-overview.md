@@ -1,14 +1,14 @@
 ---
 type: Plan
-status: ready
+status: implementing-done
 ---
 
 ## 実装ステータス
 
-- [ ] [01-design-move-and-lint.md](01-design-move-and-lint.md) — design: ファイルを system/・code/ へ移し、パスの規約と lint を同じコミットで追従させる
-- [ ] [02-design-rules.md](02-design-rules.md) — design: 「設計判断の練習」への役割の変更、system / code の定義、スキルの進め方を書く
-- [ ] [03-concepts-path-refs.md](03-concepts-path-refs.md) — concepts: design の読み物を指すパス表記を `reading/system/` に直す
-- [ ] [04-root-readme-and-refs.md](04-root-readme-and-refs.md) — ルート: README の design の説明を直し、サブモジュールの参照を更新する
+- [x] [01-design-move-and-lint.md](01-design-move-and-lint.md) — design: ファイルを system/・code/ へ移し、パスの規約と lint を同じコミットで追従させる
+- [x] [02-design-rules.md](02-design-rules.md) — design: 「設計判断の練習」への役割の変更、system / code の定義、スキルの進め方を書く
+- [x] [03-concepts-path-refs.md](03-concepts-path-refs.md) — concepts: design の読み物を指すパス表記を `reading/system/` に直す
+- [x] [04-root-readme-and-refs.md](04-root-readme-and-refs.md) — ルート: README の design の説明を直し、サブモジュールの参照を更新する
 
 # design を system / code の2規模に分ける 実装プラン - 概要
 
