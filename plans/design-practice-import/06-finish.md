@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step 6: 仕上げ（一覧・検査・temp の片付け）
@@ -54,3 +54,7 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。画像の見比べだけ新規のサブエージェント。
 - **TODO化**: (1) 検査と直し、(2) push とルートの参照更新、(3) temp の扱いの確認と片付け、(4) 報告。完了記録は `progress/` に書いてから概要を `implementing-done` にする。
+
+## 実行中に判明した変更
+
+- 2026-12-06: 画像の見比べで `sale-rush.webp` の作り直しを勧められ、作り直した（design `7ffd0d7`）。詳細は [progress/99-completion.md](progress/99-completion.md)。
