@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 2: 共通ベースラインを決め、concepts を揃える
@@ -29,6 +29,15 @@ status: ready
 | 8 | スキルの置き場所 | 実体は `.claude/skills/`、`.agents/skills` はそこへの相対シンボリックリンク。既製スキルは `skill-tools` で入れてコミットし、`.skill-tools/` はコミットしない | concepts |
 
 ルールには「理由」を1行添える（design の不変条件の書き方）。
+
+## 実行中に判明した変更
+
+- **`diagram` は skill-tools のカタログに無い**（concepts が `writing-mermaid-diagrams` を改造した自作スキル）。skill-tools では配らず、concepts からコピーし、concepts 固有の置き場所（knowledge/・scratch/・imagegen-cli）の記述だけを外した版を leet・design に置いた。描き方の正本は concepts。leet・design には `just mermaid` だけの `justfile` を先に作った（Step 3・4 で `lint` を足す）。
+- `leet/.agents/skills`（Step 3 の予定）はスキルを入れたこのステップで先に張った。
+- `concepts/tools/lint_repo.py` に「ルート AGENTS.md の冒頭行で README.md を指す」検査を足した。README のスキル表に `web-lookup` が無かったので足し、既製/自作の区別を書いた。
+- `web-lookup` は leet・design に v1.4.1 が入った。concepts は v1.4.0 のまま（更新は seiwan が `skill-tools` で行う方針どおり、このステップでは触らない）。
+- **`just mermaid` はこの Windows 環境で動かない**（`pnpm dlx` が puppeteer のビルドスクリプトを拒否し、全図が「文法エラー」になる。concepts でも同じ）。スクリプトの Windows 対応は別作業。図を足す Step 3・4 では VS Code のプレビューで目視確認する。
+- コミット: concepts `a0e4210`、leet `bc51336`、design `f06ac70`（push は未実施）。
 
 ## 読むべきファイル・実行推奨Grep
 

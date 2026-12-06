@@ -92,7 +92,7 @@ design/
 - `design/practice/README.md`・`AGENTS.md`・`CLAUDE.md`
 - `design/reading/{slug}/README.md`（題材ごと）、`design/practice/{slug}.md`（お題ごと）
 - `design/.claude/skills/design-practice/SKILL.md` — 練習の流れ（回答を読む→フィードバック→追加課題→昇格の提案）。追加課題の出し方の観点リスト
-- `design/justfile`、`design/tools/lint_repo.py`
+- `design/justfile`（Step 2 で `mermaid` だけ作成済み。`lint` を足す）、`design/tools/lint_repo.py`
 - concepts: `concepts/knowledge/{分野}/{トピック}/`（docs から移すもの）、分野の `topics.yaml` 更新
 
 ### 変更

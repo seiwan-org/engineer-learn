@@ -72,8 +72,8 @@ patterns: [hashmap-lookup, two-pointers]   # notes/patterns/ のファイル名
 - `leet/solutions/0001-two-sum/README.md`・解法コード
 - `leet/.claude/skills/leet-review/SKILL.md` — 講評（`problems/` のファイル末尾へ日付追記。観点は今の AGENTS.md「AI 講評の書き方」を移す）
 - `leet/.claude/skills/leet-promote/SKILL.md` — 昇格（`problems/{id}/` から `solutions/{id}/` を書き起こす。`notes/` の関連問題も更新）
-- `leet/.agents/skills` — `../.claude/skills` への相対リンク
-- `leet/justfile`、`leet/tools/lint_repo.py`
+- `leet/.agents/skills` — `../.claude/skills` への相対リンク（Step 2 で作成済み）
+- `leet/justfile`（Step 2 で `mermaid` だけ作成済み。`lint` を足す）、`leet/tools/lint_repo.py`
 
 ### 変更
 

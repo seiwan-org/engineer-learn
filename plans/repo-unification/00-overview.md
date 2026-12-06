@@ -6,7 +6,7 @@ status: implementing-in-progress
 ## 実装ステータス
 
 - [x] [01-git-foundation.md](01-git-foundation.md) — 各サブフォルダとルートを Git 管理下に置き、サブモジュール化する
-- [ ] [02-common-baseline.md](02-common-baseline.md) — 3リポジトリ共通の最低限の規約（共通ベースライン）を決め、concepts をそれに揃える
+- [x] [02-common-baseline.md](02-common-baseline.md) — 3リポジトリ共通の最低限の規約（共通ベースライン）を決め、concepts をそれに揃える
 - [ ] [03-leet.md](03-leet.md) — leet を「個人の作業は Git 外、ベストプラクティスだけ Git 管理」に作り替える
 - [ ] [04-design.md](04-design.md) — design を「読み物」と「練習」に分け、練習を自由回答＋AI フィードバック形式にする
 - [ ] [05-root-readme.md](05-root-readme.md) — ルートの README / AGENTS.md でリポジトリ全体を説明する
