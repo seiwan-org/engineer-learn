@@ -6,7 +6,7 @@ status: implementing-in-progress
 ## 実装ステータス
 
 - [x] [01-leetcode-skill.md](01-leetcode-skill.md) — leet2md.py・leet-review・leet-promote を `leetcode` スキル1つに同梱する
-- [ ] [02-neetcode-skill.md](02-neetcode-skill.md) — NeetCode 用の `neetcode` スキルを作り、NeetCode の取得と neetlog.py を移す
+- [x] [02-neetcode-skill.md](02-neetcode-skill.md) — NeetCode 用の `neetcode` スキルを作り、NeetCode の取得と neetlog.py を移す
 - [ ] [03-submission-memo.md](03-submission-memo.md) — Git 管理の `neetcode-notes/` に問題ごとのメモを作り、提出を差分同期する
 
 # leet のスキル統合と NeetCode 提出メモ 実装プラン - 概要
