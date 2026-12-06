@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step 3: アンケート抽選システム（se4ki6・2026-11-21）
@@ -56,3 +56,9 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。画像は1枚・中程度の大きさなので、`imagegen inspect` の後に縮小版を自分で読んでよい。
 - **TODO化**: お題＋回答＋画像＋一覧を design で1コミット、ルートで参照更新を1コミット。
+
+## 実行中に判明した変更
+
+- 2026-12-06: 回答のファイル名は `2026-11-21-hourly-batch.md`、お題名は「アンケート回答者への抽選と当選通知」。規模（回答 10万件/月・ピーク 1,000件/分・当選率 1%）は仮に置き、お題冒頭の `補足（AI）` で明記した。
+- 2026-12-06: 元図の手順番号に③は無かった。番号の無い「SES へ送信依頼」を③と読み、シーケンス図で ①SELECT ②抽選 ③SES ④UPDATE とした（回答に `補足（AI）` で理由を残した）。
+- 2026-12-06: 挿絵1枚（`img/lottery-drum.webp`、$0.0082）。`--compression` を付け忘れて 610KB になったため、`cwebp -q 80` で 44KB に再エンコードし、サイドカーの `bytes` を合わせた。Step 4・5 では `generate` に `--compression 80` を付ける。design コミット `da0a5bc`。
