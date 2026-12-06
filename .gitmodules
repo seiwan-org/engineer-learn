@@ -1,0 +1,9 @@
+[submodule "concepts"]
+	path = concepts
+	url = https://github.com/seiwan-org/concepts.git
+[submodule "design"]
+	path = design
+	url = https://github.com/seiwan-org/design.git
+[submodule "leet"]
+	path = leet
+	url = https://github.com/seiwan-org/leet.git
