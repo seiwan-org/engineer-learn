@@ -5,7 +5,7 @@
 | サブモジュール | 学ぶもの | 主な活動 | 入口 |
 | --- | --- | --- | --- |
 | [concepts](https://github.com/seiwan-org/concepts) | 技術の概念 | 解説を読む・書く（`knowledge/`）、短期メモ（`scratch/`） | [concepts/README.md](concepts/README.md) |
-| [design](https://github.com/seiwan-org/design) | システム設計 | 完成設計を読む（`reading/`）、お題に自由回答して AI のフィードバックを受ける（`practice/`・Git 外の `workspace/`） | [design/README.md](design/README.md) |
+| [design](https://github.com/seiwan-org/design) | 設計判断（system / code） | 完成設計を読む（`reading/{system,code}/`）、お題に自由回答して AI のフィードバックを受ける（`practice/{system,code}/`・Git 外の `workspace/`） | [design/README.md](design/README.md) |
 | [leet](https://github.com/seiwan-org/leet) | アルゴリズム（LeetCode, Python） | 問題を解いて講評を受ける（Git 外の `problems/`）、残す解法を `solutions/` へ | [leet/README.md](leet/README.md) |
 
 ## 使い始める
