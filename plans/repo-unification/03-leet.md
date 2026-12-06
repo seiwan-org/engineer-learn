@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 3: leet の再編（個人の作業は Git 外、ベストプラクティスだけ Git 管理）
@@ -46,6 +46,14 @@ difficulty: Easy
 patterns: [hashmap-lookup, two-pointers]   # notes/patterns/ のファイル名
 ---
 ```
+
+## 実行中に判明した変更
+
+- two-sum の解法コードは `hashmap.py` に加えて `sort-two-pointers.py`（学習者が書いた方針）も置いた。どちらも `uv run` で例の `assert` が通る。
+- `leet2md.py` は `notes/` へのリンクを生成していないので変更なし。
+- notes の `created` はファイルの作成日、`updated` は関連問題のリンクを替えたノートだけ 2026-12-06。two-sum 以外の問題（0004・nc-*）へのリンクは問題 URL に替えた。`notes/python/benchmarking.md` のコード例中の `problems/...` パスはリンクではない（自分の解答を読み込む例）のでそのまま。
+- lint は予定に加え、`solutions/` のフォルダ名（`NNNN-{slug}`・`nc-{slug}`）とファイル名、`notes/` の分類名と一覧への掲載も検査する。
+- コミット: leet `47da91d`・`c7f1a4e`・`6575672`・`7611884`（push は未実施）。`just lint` エラー0、共通ベースライン節は concepts と同文（diff で確認）。
 
 ## 読むべきファイル・実行推奨Grep
 
