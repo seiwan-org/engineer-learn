@@ -17,14 +17,14 @@ git clone --recurse-submodules https://github.com/seiwan-org/engineer-learn.git
 
 clone 済みでサブモジュールが空なら `git submodule update --init --recursive` を実行する（leet の中にもサブモジュールがある）。サブモジュールはそれぞれ独立したリポジトリなので、1つだけ使うならそのリポジトリを直接 clone してもよい。
 
-作業は `concepts/` などのフォルダをエディタやエージェントで直接開いて行う。ルール（`AGENTS.md`）・スキル（`.claude/skills/`）・検査（`just lint`）はすべてサブモジュールの中にある（zenn はルールを `CLAUDE.md` に持ち、下の「共通する約束」の対象外）。
+作業は `concepts/` などのフォルダをエディタやエージェントで直接開いて行う。ルール（`AGENTS.md`）・スキル（`.claude/skills/`）・検査（`just lint`）はすべてサブモジュールの中にある。
 
-## 3つに共通する約束
+## 4つに共通する約束
 
-細かい規約は各サブモジュールの `AGENTS.md`「共通ベースライン」節にあり、3つで同じ文面になっている。要約すると次のとおり。
+細かい規約は各サブモジュールの `AGENTS.md`「共通ベースライン」節にあり、4つで同じ文面になっている。要約すると次のとおり。
 
 - **入口**: `README.md` は人向け、`AGENTS.md` はエージェント向け、`CLAUDE.md` は `@./AGENTS.md` だけ。
-- **置き場所**: Git 管理の共有物、Git 外の個人の作業場（leet の `problems/`・design の `workspace/`）、`temp/` を分ける。
+- **置き場所**: Git 管理の共有物、Git 外の個人の作業場（leet の `problems/`・design の `workspace/`。concepts・zenn には無い）、`temp/` を分ける。
 - **作成者**: 共有物には frontmatter `authors`・`created`・`updated` を付ける。人ごとのフォルダは作らない。
 - **昇格**: 個人の作業から共有物へは、共有物の書式に書き直して移す。
 - **AI フィードバック**: 学習者の文面は書き換えず、ファイル末尾に日付見出しで追記する。答えはいきなり出さずヒントから。
