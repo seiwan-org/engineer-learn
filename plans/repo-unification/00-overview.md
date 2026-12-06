@@ -1,6 +1,6 @@
 ---
 type: Plan
-status: implementing-in-progress
+status: implementing-done
 ---
 
 ## 実装ステータス
@@ -9,7 +9,7 @@ status: implementing-in-progress
 - [x] [02-common-baseline.md](02-common-baseline.md) — 3リポジトリ共通の最低限の規約（共通ベースライン）を決め、concepts をそれに揃える
 - [x] [03-leet.md](03-leet.md) — leet を「個人の作業は Git 外、ベストプラクティスだけ Git 管理」に作り替える
 - [x] [04-design.md](04-design.md) — design を「読み物」と「練習」に分け、練習を自由回答＋AI フィードバック形式にする
-- [ ] [05-root-readme.md](05-root-readme.md) — ルートの README / AGENTS.md でリポジトリ全体を説明する
+- [x] [05-root-readme.md](05-root-readme.md) — ルートの README / AGENTS.md でリポジトリ全体を説明する
 
 # engineer-learn 再編プラン - 概要
 
