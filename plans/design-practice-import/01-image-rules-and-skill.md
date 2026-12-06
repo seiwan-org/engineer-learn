@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step 1: 画像の置き場所を決め、imagegen-cli スキルを design に入れる
@@ -63,3 +63,8 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。
 - **TODO化**: (1) スキルのコピー＋規約・lint の変更を design で1コミット、(2) ルートで `design` の参照を更新して1コミット。
+
+## 実行中に判明した変更
+
+- 2026-12-06: concepts のコピーは skill-tools の登録元と差分なし。サイドカー `.json` は残す（コミットする）、`batch` の仕様 `.yaml` も `img/` に置けると決めた（「決定事項」の保留を解消。overview の決定事項に1行足した）。
+- 2026-12-06: `reading/AGENTS.md` は木の1行に加え、載せ方の1項目を足した。design コミット `887c9e3`。
