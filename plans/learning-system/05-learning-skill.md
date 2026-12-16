@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 5: 学習スキルとルートの案内
@@ -54,6 +54,11 @@ status: ready
 - 注意（Step4 で判明）: 「読んだ」で level 1 にする条件の「全章」は、concepts が `NN-*.md`、design の読み物が `01-design.md`、お題だけのトピック（`materials: [practice]`）はお題ファイル `{slug}.md`。記録が無いトピックで「読んだ」と言われたら先に `learn.py start {トピック ID}` で記録を作る（プロフィールも無ければ作られる）。
 - 注意（Step4 で判明）: サンプル記録 `learning/topics/concepts/db/fundamentals/index/learners/seiwan.md`（level 0・本文は空）がある。最後の通し試験（読んだ → テスト → 採点 → next）はこのトピックで行える。プロフィール `learning/learners/seiwan.md` の `focus` は空。
 - 注意: 複数人が同じ問題集 README を同時に書き足すと競合する。追記は末尾に足すだけにし、並べ替えはしない。
+
+## 実行中に判明した変更
+
+- 通し試行（`concepts/db/fundamentals/index`、試行の記録は戻した）で、読みかけ（level 0）の途中テストの扱い・トピック ID の引き方・level を上げない理由の書き方をスキルに足した。採点の正答数は ○ の数（△ は数えない）とした。
+- 詳細: [progress/05-implementation-notes.md](progress/05-implementation-notes.md)
 
 ## ルール更新ポイント
 

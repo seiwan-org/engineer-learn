@@ -1,6 +1,6 @@
 ---
 type: Plan
-status: implementing-in-progress
+status: implementing-done
 ---
 
 ## 実装ステータス
@@ -9,7 +9,7 @@ status: implementing-in-progress
 - [x] [02-concepts-reorg.md](02-concepts-reorg.md) — concepts の knowledge を「分野 > 単元 > トピック」の3段に再編する
 - [x] [03-design-reorg.md](03-design-reorg.md) — design の reading・practice・answers を同じ3段に再編する
 - [x] [04-learning-records.md](04-learning-records.md) — ルートに learning/ を作り、学習記録の書式と現状把握・次の題材提案のスクリプトを作る
-- [ ] [05-learning-skill.md](05-learning-skill.md) — 理解度テスト・採点・次の題材提案を AI が回すスキルとルールを書く
+- [x] [05-learning-skill.md](05-learning-skill.md) — 理解度テスト・採点・次の題材提案を AI が回すスキルとルールを書く
 
 # 学習システム導入 実装プラン - 概要
 
