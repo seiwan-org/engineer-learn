@@ -52,11 +52,11 @@ next_review: 2026-12-23
 | `level` | `0`〜`3` | 0 未着手・1 読んだ・2 テストで説明できた・3 応用できた（design のお題に回答した等） |
 | `read` | 読み終えたファイル名の文字列のリスト | 全章を読んだら level 1。章は concepts が `NN-*.md`、design の読み物が `01-design.md`、お題だけのトピックはお題ファイル `{slug}.md`。数値の `01` は YAML で 1 と読まれるので、必ず引用符付きの文字列で書く |
 | `last_studied` | YYYY-MM-DD | 最後に読んだ・テストした日 |
-| `last_score` | 空か `"正答数/問題数"` | 最後のテストの結果（引用符付き） |
+| `last_score` | 空か `"正答数/問題数"` | 最後のテストの結果（引用符付き）。正答数は 0.5 刻みで、○ を 1・△ を 0.5・× を 0 と数える（例: `"3.5/5"`） |
 | `next_review` | 空か YYYY-MM-DD | 復習の期限 |
 
 - 本文は `## 学習ログ`（本人の感想・疑問）・`## テスト`（`### YYYY-MM-DD` ごとに設問と本人の回答欄）・`## AI 講評`（末尾。`### YYYY-MM-DD` で追記）の3節をこの順に置く。
-- テストの結果から `next_review` と level を上げてよいかを決めるときは `uv run learning/tools/learn.py review {正答数/問題数}` を使う（正答率 100% → 21日後、60% 以上 → 7日後、それ未満 → 2日後で level は上げない。間隔は `learn.py` の `REVIEW_INTERVALS` にまとめてある）。
+- テストの結果から `next_review` と level を上げてよいかを決めるときは `uv run learning/tools/learn.py review {正答数/問題数}` を使う（`3.5/5` のような 0.5 刻みも受け付ける。正答率 100% → 21日後、60% 以上 → 7日後、それ未満 → 2日後で level は上げない。間隔は `learn.py` の `REVIEW_INTERVALS` にまとめてある）。
 
 ## トピック共通の記録 `README.md`
 

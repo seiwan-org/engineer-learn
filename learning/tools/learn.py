@@ -10,7 +10,7 @@ Usage (from the repository root):
     uv run learning/tools/learn.py status [--all]     # progress by domain and the learner's records
     uv run learning/tools/learn.py next               # what to study next, with reasons
     uv run learning/tools/learn.py due [--days N]     # reviews due today (or within N days)
-    uv run learning/tools/learn.py review 4/5         # next_review and whether level may rise, from a test score
+    uv run learning/tools/learn.py review 3.5/5       # next_review and whether level may rise (△ counts 0.5)
     uv run learning/tools/learn.py lint               # check every record
 
 Common options: --learner NAME (default: `git config user.name` in lowercase kebab-case),
@@ -44,7 +44,8 @@ RECORD_SECTIONS = ("## 学習ログ", "## テスト", "## AI 講評")
 README_SECTIONS = ("## 問題集", "## よくあるつまずき")
 LEVELS = {0: "未着手", 1: "読んだ", 2: "説明できた", 3: "応用できた"}
 CHAPTER = re.compile(r"^\d{2}-.+\.md$")
-SCORE = re.compile(r"^(\d+)/(\d+)$")
+# 正答数は 0.5 刻み（○=1・△=0.5・×=0）。例: "3.5/5"
+SCORE = re.compile(r"^(\d+(?:\.5)?)/(\d+)$")
 IGNORED_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
 # 復習間隔: テストの正答率がこの値以上なら、この日数後に復習する（上から順に判定）
@@ -195,9 +196,18 @@ def read_of(meta):
     return [x for x in r if isinstance(x, str)] if isinstance(r, list) else []
 
 
+def parse_score(score):
+    """Return (correct, total) for `正答数/問題数` (correct in 0.5 steps), or None if malformed."""
+    m = SCORE.match(score) if isinstance(score, str) else None
+    if not m:
+        return None
+    correct, total = float(m.group(1)), int(m.group(2))
+    return (correct, total) if 0 < total and correct <= total else None
+
+
 def score_text(meta):
     s = meta.get("last_score") if meta else None
-    return s if isinstance(s, str) and SCORE.match(s) else ""
+    return s if parse_score(s) else ""
 
 
 def date_text(value):
@@ -495,10 +505,10 @@ def cmd_next(args):
 
 
 def review_for(score, today):
-    m = SCORE.match(score)
-    if not m or int(m.group(2)) == 0 or int(m.group(1)) > int(m.group(2)):
-        raise ValueError(f"点数 {score!r} は `正答数/問題数`（例: 4/5）で書く")
-    ratio = int(m.group(1)) / int(m.group(2))
+    parsed = parse_score(score)
+    if not parsed:
+        raise ValueError(f"点数 {score!r} は `正答数/問題数`（例: 4/5。△ を 0.5 と数えて 3.5/5）で書く")
+    ratio = parsed[0] / parsed[1]
     days = next(d for r, d in REVIEW_INTERVALS if ratio >= r)
     return {
         "score": score,
@@ -618,10 +628,8 @@ def lint_record(path, tid, topics, errors, warnings):
     if not as_date(meta.get("last_studied")):
         errors.append(f"{where}: last_studied は YYYY-MM-DD")
     score = meta.get("last_score")
-    if score not in (None, ""):
-        m = SCORE.match(score) if isinstance(score, str) else None
-        if not m or int(m.group(2)) == 0 or int(m.group(1)) > int(m.group(2)):
-            errors.append(f"{where}: last_score は空か `正答数/問題数`（例: \"4/5\"）")
+    if score not in (None, "") and not parse_score(score):
+        errors.append(f"{where}: last_score は空か `正答数/問題数`（正答数は 0.5 刻み。例: \"4/5\"・\"3.5/5\"）")
     nr = meta.get("next_review")
     if nr not in (None, "") and not as_date(nr):
         errors.append(f"{where}: next_review は空か YYYY-MM-DD")
@@ -706,7 +714,7 @@ def main():
     p.add_argument("--days", type=int, default=0, help="N 日後までに期限が来るものも出す")
     p.set_defaults(func=cmd_due)
     p = sub.add_parser("review", parents=[common], help="テストの点数から next_review と level を上げてよいかを出す")
-    p.add_argument("score", help="正答数/問題数（例: 4/5）")
+    p.add_argument("score", help="正答数/問題数（例: 4/5。△ は 0.5 として 3.5/5）")
     p.set_defaults(func=cmd_review)
     p = sub.add_parser("lint", parents=[common], help="記録の形を検査する")
     p.set_defaults(func=cmd_lint)

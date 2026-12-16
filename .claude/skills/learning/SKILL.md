@@ -80,9 +80,9 @@ description: Runs the learning loop for this repository's concepts explanations 
 
 1. `## テスト` の最新の回と回答を読む。空欄の設問は不正解として扱うか、続きを書くかを本人に聞く。
 2. 採点の根拠として、範囲の章の該当の節だけ開く。問題集にある設問は「採点の観点」を使う。
-3. 設問ごとに ○（観点を満たす）・△（方向は合うが要点が欠ける）・×（誤り・空欄）を付ける。**正答数は ○ の数**（△ は数えない）。
+3. 設問ごとに ○（観点を満たす）・△（方向は合うが要点が欠ける）・×（誤り・空欄）を付ける。**正答数は ○=1・△=0.5・×=0 の合計**（0.5 刻み。例: ○3・△1・×1 なら `3.5/5`）。
 4. `uv run -q learning/tools/learn.py review {正答数}/{問題数} --json` を実行し、frontmatter を直す。
-   - `last_score`: `"{正答数}/{問題数}"`（引用符付き）、`next_review`: 出力の `next_review`、`last_studied`: 今日。
+   - `last_score`: `"{正答数}/{問題数}"`（引用符付き。例: `"3.5/5"`）、`next_review`: 出力の `next_review`、`last_studied`: 今日。
    - `level`: `level_up` が true でいまが 1 なら 2。false なら上げない。下げもしない。読みかけ（level 0）の途中テストでは上げない（全章を読んで level 1 になってから、改めてテストする）。
    - level 3 は「4. level 3」の条件のときだけ。
 5. `## AI 講評` の末尾に `### {今日}` で追記する（記録ファイルの最後に足す）。level を上げなかったときは理由を1行添える。
