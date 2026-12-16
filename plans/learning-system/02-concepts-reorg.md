@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 2: concepts の knowledge を3段に再編
@@ -63,6 +63,13 @@ status: ready
 - 落とし穴: `scratch/` から knowledge へのリンクもあれば直す。
 - 落とし穴: 依頼者以外（`authors` に無い人）が書いたトピックは無いが、移動前に `rg "^authors" concepts/knowledge` で確認する（共通ベースライン 3）。
 - 検証: `just index` で差分が出ないこと、`just lint` がエラー0（リンク切れは既存の `check_links` が見る）。
+
+## 実行中に判明した変更
+
+- `knowledge/README.md` の分野一覧も生成にし、単元 README はファイルごと生成（無ければ `just index` が作る）にした。単元の表は「順・トピック・内容・前提」。リンク表示名が旧 slug のもの（`postgres-mvcc` など）も `{単元}/{トピック}` に直した。
+- 使い捨てのリンク書き換えスクリプトは `temp/` ではなくセッションのスクラッチ領域に置いた（`temp/` は編集しない場所）。生成コピーはリンク書き換えのコミットに入った。
+- ルートの `just sync` は `design/curriculum.yaml` も書き出すが、Step2 では消して design を触っていない（03 の「やること」の最初の `just sync` で書き出す）。
+- 詳細: [progress/02-implementation-notes.md](progress/02-implementation-notes.md)
 
 ## ルール更新ポイント
 

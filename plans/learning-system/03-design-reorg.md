@@ -65,6 +65,8 @@ status: ready
 - 協力者（se4ki6）への周知はしない（2026-12-16 ユーザー決定）。
 - 落とし穴: `img/` の検査（`reading/{scale}/{slug}/img/`）のパス前提も直す。
 - 落とし穴: `git mv` は Git 外のファイル（`deliverables/` など。例: `reading/system/url-shortener/deliverables`）を動かさない。残ると新しい lint が旧 `system/` を分野フォルダと誤認する。手で移してから旧フォルダを消す（協力者の手元に残る分は対応しない）。
+- 参考（Step2 の concepts 実装。2026-12-16）: `concepts/tools/build_index.py` は生成コピーを読み、`knowledge/README.md`・分野 README・単元 README（無ければ作る）のマーカー間を生成する。`lint_repo.py` はフォルダを生成コピーと突き合わせ、正本に無いフォルダはエラー、`inbox/` は警告。design もこの形に合わせると、ルール・スキルの書き方を concepts とそろえられる。
+- 注意（Step2 で判明）: ルートの `just sync` は concepts と design の両方を書き出す。Step2 完了時点で concepts の生成コピーはコミット済みなので、Step3 の最初の `just sync` で差分が出るのは `design/curriculum.yaml` だけのはず。リンク書き換えなどの使い捨てスクリプトは `temp/`（編集しない場所）ではなくセッションのスクラッチ領域に置く。
 - 検証: `just index` の再実行で差分0、`just lint` エラー0、壊れた相対リンク0。
 
 ## ルール更新ポイント
