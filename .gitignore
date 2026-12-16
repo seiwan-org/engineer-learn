@@ -9,3 +9,5 @@ desktop.ini
 __pycache__/
 
 temp/
+# skill-tools のローカル状態（絶対パスを含む）
+.skill-tools/
