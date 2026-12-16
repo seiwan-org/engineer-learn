@@ -50,6 +50,9 @@ status: ready
 | サブモジュール単体で開いているときは使えない旨を README に書く | 記録と正本はルートにある |
 
 - 注意（Step3 で判明。2026-12-16）: design のトピックの教材は `design/reading/{分野}/{単元}/{slug}/`・`design/practice/{分野}/{単元}/{slug}.md` で、規模は正本の `scale`。正本に未登録のお題・読み物は `design/practice/inbox/`・`design/reading/inbox/` にあり得る（記録の対象外）。concepts の本文には design の旧パス（`reading/system/...`）が文字列で 15 か所残っているので、出題・提案でそれを辿らない（修正するかはユーザー判断待ち。03「実行中に判明した変更」）。
+- 注意（Step4 で判明。2026-12-16）: 記録の書式・追記の作法の正本は `learning/AGENTS.md`（スキルには重複して書かずリンクする）。`learn.py` は `start`・`status`・`next`・`due`・`lint` に加えて `review {正答数/問題数}`（復習日と level を上げてよいかを出す。間隔の定数は `learn.py` の `REVIEW_INTERVALS`）を持つので、「採点して」の手順では `next_review` を手で計算せずこれを使う。`status`・`next`・`due` は `--json`・`--learner`・`--date` を受け付け、`just next --json` のように just からも JSON を取れる（レシピは echo しない）。全員分は `learn.py status --all`。
+- 注意（Step4 で判明）: 「読んだ」で level 1 にする条件の「全章」は、concepts が `NN-*.md`、design の読み物が `01-design.md`、お題だけのトピック（`materials: [practice]`）はお題ファイル `{slug}.md`。記録が無いトピックで「読んだ」と言われたら先に `learn.py start {トピック ID}` で記録を作る（プロフィールも無ければ作られる）。
+- 注意（Step4 で判明）: サンプル記録 `learning/topics/concepts/db/fundamentals/index/learners/seiwan.md`（level 0・本文は空）がある。最後の通し試験（読んだ → テスト → 採点 → next）はこのトピックで行える。プロフィール `learning/learners/seiwan.md` の `focus` は空。
 - 注意: 複数人が同じ問題集 README を同時に書き足すと競合する。追記は末尾に足すだけにし、並べ替えはしない。
 
 ## ルール更新ポイント

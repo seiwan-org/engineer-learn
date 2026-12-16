@@ -8,7 +8,7 @@ status: implementing-in-progress
 - [x] [01-curriculum-ssot.md](01-curriculum-ssot.md) — 階層 YAML（SSOT）の形と分類案を決め、検査・配布スクリプトを作る
 - [x] [02-concepts-reorg.md](02-concepts-reorg.md) — concepts の knowledge を「分野 > 単元 > トピック」の3段に再編する
 - [x] [03-design-reorg.md](03-design-reorg.md) — design の reading・practice・answers を同じ3段に再編する
-- [ ] [04-learning-records.md](04-learning-records.md) — ルートに learning/ を作り、学習記録の書式と現状把握・次の題材提案のスクリプトを作る
+- [x] [04-learning-records.md](04-learning-records.md) — ルートに learning/ を作り、学習記録の書式と現状把握・次の題材提案のスクリプトを作る
 - [ ] [05-learning-skill.md](05-learning-skill.md) — 理解度テスト・採点・次の題材提案を AI が回すスキルとルールを書く
 
 # 学習システム導入 実装プラン - 概要
@@ -57,7 +57,7 @@ Step2 と Step3 は別サブモジュールなので並行してよい。どち�
 - `learning/curriculum.yaml` — 階層の正本
 - `learning/README.md`・`learning/AGENTS.md`・`learning/CLAUDE.md` — 学習システムの使い方とルール
 - `learning/tools/curriculum.py` — 正本の検査と、サブモジュールへの生成コピー
-- `learning/tools/learn.py` — 記録の作成（start）・現状把握（status）・次の題材提案（next）・復習期限（due）・記録の検査（lint）
+- `learning/tools/learn.py` — 記録の作成（start）・現状把握（status）・次の題材提案（next）・復習期限（due）・テスト結果からの復習日（review）・記録の検査（lint）
 - `learning/learners/{user}.md`・`learning/topics/...` — 学習記録（Step4 でサンプル1件）
 - `justfile`（ルート）
 - `.claude/skills/learning/SKILL.md`（ルート）と `.agents/skills` のリンク

@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: implementing-in-progress
+status: implementing-done
 ---
 
 # Step 4: 学習記録の書式と learn.py
@@ -63,6 +63,13 @@ status: implementing-in-progress
 - 注意: 正本でトピックを改名・移動したときは記録フォルダも移す必要がある。`curriculum.py` に「改名」の補助を足すか、lint で孤立記録を必ずエラーにする（後者を最低限とする）。
 - 注意: 共通ベースラインの「人ごとのフォルダは作らない」はルートには適用されないが、`learning/AGENTS.md` に「ここだけ人ごとのファイルを持つ。理由: 理解度は人ごとのものだから」と書いて例外を明示する。
 - 注意: 他人の個人記録は書き換えない（読むのはよい）。
+
+## 実行中に判明した変更
+
+- `learn.py` に `review {正答数/問題数}` を足した（復習間隔の定数を使う場所。Step5 の採点で `next_review` と level を上げてよいかを出す）。`status --all` で全員分。05 の注意点に反映。
+- 「全章」の定義に、お題だけの design トピックはお題ファイル `{slug}.md` を足した（読み物が無いと level 1 の条件が決まらないため）。05 に反映。
+- トピック共通 README の `authors` は学習者名ではなく `git config user.name` そのまま（共通ベースライン 3 に合わせる）。サンプル記録は `concepts/db/fundamentals/index` に `start` で作った level 0 のもの（本文は空）。
+- 詳細: [progress/04-implementation-notes.md](progress/04-implementation-notes.md)
 
 ## ルール更新ポイント
 
