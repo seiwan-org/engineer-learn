@@ -13,6 +13,7 @@ Usage (from the repository root):
 
 Topic ID: `{repo}/{domain}/{unit}/{topic}` (e.g. concepts/db/postgres/mvcc).
 List order is the recommended learning order. `requires` lists prerequisite topic IDs (may cross repos).
+A domain may have an optional `summary` (a one-line description shown in the generated domain lists).
 
 `sync` writes only that repo's tree (without the migration-only key `former`) to:
     concepts -> concepts/knowledge/curriculum.yaml
@@ -42,7 +43,7 @@ COPY_HEADER = (
 DROP_ON_SYNC = {"former"}
 
 NODE_KEYS = {"slug", "title"}
-DOMAIN_KEYS = NODE_KEYS | {"units"}
+DOMAIN_KEYS = NODE_KEYS | {"summary", "units"}  # 分野の summary は任意（一覧に出す説明文）
 UNIT_KEYS = NODE_KEYS | {"topics"}
 TOPIC_KEYS = {
     "concepts": NODE_KEYS | {"summary", "requires", "former"},
@@ -119,6 +120,8 @@ def check_shape(data):
             dw = f"{repo}/{d.get('slug') if isinstance(d, dict) else '?'}"
             if not check_node(errors, dw, d, DOMAIN_KEYS, "units"):
                 continue
+            if "summary" in d and (not isinstance(d["summary"], str) or not d["summary"].strip()):
+                errors.append(f"{dw}: 分野の summary は説明文の空でない文字列（任意）")
             for u in d["units"]:
                 uw = f"{dw}/{u.get('slug') if isinstance(u, dict) else '?'}"
                 if not check_node(errors, uw, u, UNIT_KEYS, "topics"):

@@ -3,6 +3,7 @@
 # - トピック ID は `{repo}/{分野}/{単元}/{トピック}`（例: concepts/db/postgres/mvcc）。slug は英小文字ケバブケース。
 # - 並び順が推奨の学習順（分野・単元・トピックとも）。順序のための番号は持たない。
 # - `requires` は前提トピックの ID。木（repo）をまたいでよい。
+# - 分野には任意で `summary`（一覧に出す説明文）を書ける。トピックの `summary` は必須。
 # - 検査: `just lint`（uv run learning/tools/curriculum.py check）
 # - 各サブモジュールへの配布: `just sync`（生成コピー。手で直さない）
 repos:
@@ -10,6 +11,7 @@ repos:
     domains:
       - slug: db
         title: データベース
+        summary: データベースの仕組みと設計（共通の基礎・PostgreSQL・NoSQL・Redis 系）
         units:
           - slug: fundamentals
             title: 共通の基礎
@@ -64,6 +66,7 @@ repos:
                 summary: Valkey（Redis からの分岐の経緯・互換性と違い・バージョンごとの改良・マネージドサービス）
       - slug: infra
         title: インフラ
+        summary: インフラとその運用（コンテナ基盤・クラウドのマネージドサービス）
         units:
           - slug: container
             title: コンテナ
@@ -76,6 +79,7 @@ repos:
                 summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）
       - slug: backend
         title: バックエンド
+        summary: サーバーサイドの設計と運用
         units:
           - slug: lifecycle
             title: 起動と停止
