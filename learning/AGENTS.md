@@ -23,7 +23,7 @@
 
 ## 個人の記録 `learners/{学習者}.md`
 
-スクリプトが読むのは frontmatter だけ。キーはこの7つで、過不足があると `learn.py lint` がエラーにする。
+スクリプトが読むのは frontmatter と、`## テスト` の日付見出し（`### YYYY-MM-DD`。最後のテストの日として使う）だけ。frontmatter のキーはこの8つで、過不足があると `learn.py lint` がエラーにする。
 
 ```markdown
 ---
@@ -31,6 +31,7 @@ learner: seiwan
 topic: concepts/db/postgres/mvcc
 level: 1
 read: ["01-basics.md", "02-vacuum-bloat.md"]
+read_completed: 2026-12-15
 last_studied: 2026-12-16
 last_score: "4/5"
 next_review: 2026-12-23
@@ -51,6 +52,7 @@ next_review: 2026-12-23
 | `topic` | トピック ID | フォルダのパスと同じ |
 | `level` | `0`〜`3` | 0 未着手・1 読んだ・2 テストで説明できた・3 応用できた（design のお題に回答した等） |
 | `read` | 読み終えたファイル名の文字列のリスト | 全章を読んだら level 1。章は concepts が `NN-*.md`、design の読み物が `01-design.md`、お題だけのトピックはお題ファイル `{slug}.md`。数値の `01` は YAML で 1 と読まれるので、必ず引用符付きの文字列で書く |
+| `read_completed` | 空か YYYY-MM-DD | 全章を読み終えた日（`read` が全章そろった日）。章が増えて読み足したら、その日に更新する。`learn.py next` は、`## テスト` の最後の日付がこの日より前なら（読みかけの途中のテストしか無いなら）「読んだがテストしていない」に出す |
 | `last_studied` | YYYY-MM-DD | 最後に読んだ・テストした日 |
 | `last_score` | 空か `"正答数/問題数"` | 最後のテストの結果（引用符付き）。正答数は 0.5 刻みで、○ を 1・△ を 0.5・× を 0 と数える（例: `"3.5/5"`） |
 | `next_review` | 空か YYYY-MM-DD | 復習の期限 |
@@ -117,4 +119,4 @@ focus: [concepts/db/postgres, design/data]
 
 AI が使うときは `uv run learning/tools/learn.py {status|next|due} --json` で出力だけから状況を把握し、教材本文は出題・採点のときに対象の章だけ開く。`just` のレシピは引数をそのまま渡すので `just next --json` も使える。
 
-`next` の規則: (1) 復習の期限切れ (2) 途中まで読んだもの (3) level 1 でテスト未実施 (4) design のお題があり level 2 のまま (5) 前提を満たした未着手トピック。前提は `requires` と「同じ単元の直前のトピック」で、どちらも level 1 以上で満たす。各区分3件まで。
+`next` の規則: (1) 復習の期限切れ (2) 途中まで読んだもの (3) level 1 で、全章を読み終えた日（`read_completed`）以降のテストが無い（同じ日のテストは読了後とみなす。`read_completed` が空の古い記録は `last_score` が空のとき。ここに出るものは (1) から外す） (4) design のお題があり level 2 のまま (5) 前提を満たした未着手トピック。前提は `requires` と「同じ単元の直前のトピック」で、どちらも level 1 以上で満たす。各区分3件まで。

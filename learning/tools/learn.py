@@ -16,7 +16,7 @@ Usage (from the repository root):
 Common options: --learner NAME (default: `git config user.name` in lowercase kebab-case),
 --date YYYY-MM-DD (default: today), --json (machine-readable output for agents).
 
-Only the frontmatter of the records is read. The format is defined in learning/AGENTS.md.
+Only the frontmatter of the records and the date headings under `## テスト` are read. The format is defined in learning/AGENTS.md.
 The topic hierarchy (order and `requires`) comes from learning/curriculum.yaml via curriculum.py.
 """
 
@@ -37,7 +37,7 @@ LEARNING = ROOT / "learning"
 TOPICS_DIR = LEARNING / "topics"
 LEARNERS_DIR = LEARNING / "learners"
 
-RECORD_KEYS = ("learner", "topic", "level", "read", "last_studied", "last_score", "next_review")
+RECORD_KEYS = ("learner", "topic", "level", "read", "read_completed", "last_studied", "last_score", "next_review")
 PROFILE_KEYS = ("learner", "focus")
 README_KEYS = ("authors", "created", "updated")
 RECORD_SECTIONS = ("## 学習ログ", "## テスト", "## AI 講評")
@@ -46,6 +46,7 @@ LEVELS = {0: "未着手", 1: "読んだ", 2: "説明できた", 3: "応用でき
 CHAPTER = re.compile(r"^\d{2}-.+\.md$")
 # 正答数は 0.5 刻み（○=1・△=0.5・×=0）。例: "3.5/5"
 SCORE = re.compile(r"^(\d+(?:\.5)?)/(\d+)$")
+TEST_HEADING = re.compile(r"^### (\d{4}-\d{2}-\d{2})", re.M)
 IGNORED_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
 # 復習間隔: テストの正答率がこの値以上なら、この日数後に復習する（上から順に判定）
@@ -151,16 +152,28 @@ def record_files():
     return sorted(TOPICS_DIR.glob("*/*/*/*/learners/*.md"))
 
 
+def last_test_date(body):
+    """Date of the newest `### YYYY-MM-DD` heading in the `## テスト` section, or None."""
+    m = re.search(r"^## テスト\s*$(.*?)(?=^## |\Z)", body, re.M | re.S)
+    dates = [as_date(d) for d in TEST_HEADING.findall(m.group(1))] if m else []
+    dates = [d for d in dates if d]
+    return max(dates) if dates else None
+
+
 def load_records(learner=None):
-    """Return {learner: {topic_id: meta}} for records that parse. Errors are reported by `lint`."""
+    """Return {learner: {topic_id: meta}} for records that parse. Errors are reported by `lint`.
+
+    meta also gets `_last_test` (the newest test date in the body's `## テスト`, or None).
+    """
     out = {}
     for path in record_files():
         if learner and path.stem != learner:
             continue
         try:
-            meta, _ = split_frontmatter(path)
+            meta, body = split_frontmatter(path)
         except (ValueError, yaml.YAMLError):
             continue
+        meta["_last_test"] = last_test_date(body)
         tid = path.parent.parent.relative_to(TOPICS_DIR).as_posix()
         out.setdefault(path.stem, {})[tid] = meta
     return out
@@ -210,6 +223,19 @@ def score_text(meta):
     return s if parse_score(s) else ""
 
 
+def tested_after_reading(meta):
+    """True if the newest test is on or after the day all chapters were read (read_completed).
+
+    Without read_completed (older records) a score alone counts as tested.
+    """
+    if not score_text(meta):
+        return False
+    done, tested = as_date(meta.get("read_completed")), meta.get("_last_test")
+    if not done:
+        return True
+    return bool(tested and tested >= done)
+
+
 def date_text(value):
     d = as_date(value)
     return d.isoformat() if d else ""
@@ -251,7 +277,7 @@ def cmd_start(args):
     if not record.exists():
         record.parent.mkdir(parents=True, exist_ok=True)
         record.write_text(
-            f"---\nlearner: {learner}\ntopic: {tid}\nlevel: 0\nread: []\nlast_studied: {today}\n"
+            f"---\nlearner: {learner}\ntopic: {tid}\nlevel: 0\nread: []\nread_completed:\nlast_studied: {today}\n"
             "last_score:\nnext_review:\n---\n\n"
             f"# {t.title} — {learner}\n\n## 学習ログ\n\n## テスト\n\n## AI 講評\n",
             encoding="utf-8",
@@ -290,6 +316,7 @@ def record_row(tid, meta, topics):
         "level": level_of(meta),
         "read": f"{len(read)}/{len(chapters)}",
         "unread": [c for c in chapters if c not in read],
+        "read_completed": date_text(meta.get("read_completed")),
         "last_studied": date_text(meta.get("last_studied")),
         "last_score": score_text(meta),
         "next_review": date_text(meta.get("next_review")),
@@ -419,7 +446,11 @@ def suggest(topics, recs, focus, today, limit=NEXT_LIMIT):
 
     groups = []
 
-    overdue = [i for i in due_items(recs, topics, today) if i["topic"] in topics]
+    def retest(tid):  # 全章を読み終えたあとのテストが無い → 復習ではなく「テストしていない」に出す
+        meta = recs.get(tid)
+        return bool(meta) and lv(tid) == 1 and not tested_after_reading(meta)
+
+    overdue = [i for i in due_items(recs, topics, today) if i["topic"] in topics and not retest(i["topic"])]
     groups.append(("review", "復習の期限が来ている", [
         {"topic": i["topic"], "title": i["title"],
          "reason": f"復習期限 {i['next_review']}（{i['overdue_days']} 日超過）。前回のテスト {i['last_score'] or '-'}"}
@@ -434,8 +465,13 @@ def suggest(topics, recs, focus, today, limit=NEXT_LIMIT):
             unread = [c for c in chapters if c not in read]
             reading.append({"topic": tid, "title": t.title,
                             "reason": f"{len(read)}/{len(chapters)} 章を読んだ。続きは {unread[0]}"})
-        elif meta and lv(tid) == 1 and not score_text(meta):
-            untested.append({"topic": tid, "title": t.title, "reason": "読み終えたがテストをしていない"})
+        elif retest(tid):
+            if score_text(meta):
+                why = (f"全章を読み終えた（{date_text(meta.get('read_completed'))}）あとのテストが無い。"
+                       f"前回のテスト {score_text(meta)} は読みかけの途中のもの")
+            else:
+                why = "読み終えたがテストをしていない"
+            untested.append({"topic": tid, "title": t.title, "reason": why})
         elif meta and lv(tid) == 2 and t.repo == "design" and "practice" in t.materials:
             practice.append({"topic": tid, "title": t.title,
                              "reason": f"説明はできた（テスト {score_text(meta) or '-'}）。お題に回答していない"})
@@ -625,6 +661,15 @@ def lint_record(path, tid, topics, errors, warnings):
             warnings.append(f"{where}: read の {stray} が教材の章（{chapters}）に無い（改名されたか）")
         if lv == 0 and chapters and set(chapters) <= set(read):
             warnings.append(f"{where}: 全章を読んでいるのに level 0（1 に上げ忘れか）")
+    done = meta.get("read_completed")
+    if done not in (None, "") and not as_date(done):
+        errors.append(f"{where}: read_completed は空か YYYY-MM-DD")
+    elif t and t.chapters():
+        all_read = isinstance(read, list) and set(t.chapters()) <= set(read)
+        if all_read and done in (None, ""):
+            warnings.append(f"{where}: 全章を読んでいるのに read_completed が空（読み終えた日を書き忘れたか）")
+        elif not all_read and done not in (None, ""):
+            warnings.append(f"{where}: read_completed があるのに未読の章がある（章が増えたなら、読み終えたときに日付を更新する）")
     if not as_date(meta.get("last_studied")):
         errors.append(f"{where}: last_studied は YYYY-MM-DD")
     score = meta.get("last_score")
