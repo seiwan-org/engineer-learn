@@ -16,10 +16,12 @@
 - 生成コピー（`concepts/knowledge/curriculum.yaml`・`design/curriculum.yaml`）は手で直さない。
 - `just sync` のあと、各サブモジュールで生成コピー（と教材の移動）をコミット・push し、ルートで正本とサブモジュールの参照を更新してコミットする（「サブモジュールの扱い」）。
 
-## 学習記録
+## 学習システム
 
 - `learning/` は学習システムの置き場所（階層の正本・学習者ごとの記録・集計スクリプト）。記録を読み書きするときは [learning/AGENTS.md](learning/AGENTS.md) に従う。
+- 「読んだ」「テストして」「採点して」「次なに読む？」「今どこまで？」と頼まれたら `learning` スキル（[.claude/skills/learning/SKILL.md](.claude/skills/learning/SKILL.md)）の手順で回す。状況は `learn.py {status|next|due} --json` の出力からつかみ、教材本文は出題・採点のときに対象の章だけ開く。
 - 現状・次の題材・復習期限は `just status`・`just next`・`just due`、記録の検査は `just lint` に含む。
+- スキルの実体は `.claude/skills/`、`.agents/skills` はそこへの相対リンク（サブモジュールの共通ベースライン 8 と同じ形）。
 
 ## プラン
 
