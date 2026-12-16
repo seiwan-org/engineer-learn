@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 3: design の reading・practice・answers を3段に再編
@@ -68,6 +68,16 @@ status: ready
 - 参考（Step2 の concepts 実装。2026-12-16）: `concepts/tools/build_index.py` は生成コピーを読み、`knowledge/README.md`・分野 README・単元 README（無ければ作る）のマーカー間を生成する。`lint_repo.py` はフォルダを生成コピーと突き合わせ、正本に無いフォルダはエラー、`inbox/` は警告。design もこの形に合わせると、ルール・スキルの書き方を concepts とそろえられる。
 - 注意（Step2 で判明）: ルートの `just sync` は concepts と design の両方を書き出す。Step2 完了時点で concepts の生成コピーはコミット済みなので、Step3 の最初の `just sync` で差分が出るのは `design/curriculum.yaml` だけのはず。リンク書き換えなどの使い捨てスクリプトは `temp/`（編集しない場所）ではなくセッションのスクラッチ領域に置く。
 - 検証: `just index` の再実行で差分0、`just lint` エラー0、壊れた相対リンク0。
+
+## 実行中に判明した変更
+
+- `git mv` はディレクトリごと rename するので、Git 外の `deliverables/`（url-shortener・realtime-collab-chat）も一緒に動いた。手で移すものは無く、`img/*.preview.*`・`img/*.json` は元から無かった。
+- 正本に未登録の置き場は `practice/inbox/` に加えて `reading/inbox/`（design 単体でのお題 → 読み物の昇格用）も作った。lint はどちらも警告。
+- `answers/README.md` の「回答」列の表示名は、回答の frontmatter `summary`（任意。新設）→ 一覧に既にある表示名の引き継ぎ → ファイル名の `{名前}` の順で決める（se4ki6 の回答の中身を変えずに既存の表示名を残すため）。
+- 一覧は分野（見出し）・単元（見出し）ごとの表。practice の「一言」は正本の `summary` になり、live-ticket-sales のお題の一言が読み物と同じ文になった。
+- 正本の `former` は消したが、`curriculum.py` は `former` キーを受け付けたまま（今後の移動の対応表に使える）。ルートの `just lint` に `check --paths` と `sync --check` を足した。
+- 残課題（要判断）: concepts の本文 8 ファイル 15 か所に、design の旧パスが文字列（リンクではない）で残る（例: `concepts/knowledge/db/postgres/overview/README.md` の「design リポジトリの `reading/system/...`」）。Step3 では concepts を変えない指示のため未修正。
+- 詳細: [progress/03-implementation-notes.md](progress/03-implementation-notes.md)
 
 ## ルール更新ポイント
 

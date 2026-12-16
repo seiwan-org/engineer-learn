@@ -7,7 +7,7 @@ status: implementing-in-progress
 
 - [x] [01-curriculum-ssot.md](01-curriculum-ssot.md) — 階層 YAML（SSOT）の形と分類案を決め、検査・配布スクリプトを作る
 - [x] [02-concepts-reorg.md](02-concepts-reorg.md) — concepts の knowledge を「分野 > 単元 > トピック」の3段に再編する
-- [ ] [03-design-reorg.md](03-design-reorg.md) — design の reading・practice・answers を同じ3段に再編する
+- [x] [03-design-reorg.md](03-design-reorg.md) — design の reading・practice・answers を同じ3段に再編する
 - [ ] [04-learning-records.md](04-learning-records.md) — ルートに learning/ を作り、学習記録の書式と現状把握・次の題材提案のスクリプトを作る
 - [ ] [05-learning-skill.md](05-learning-skill.md) — 理解度テスト・採点・次の題材提案を AI が回すスキルとルールを書く
 
