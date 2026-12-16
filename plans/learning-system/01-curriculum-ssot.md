@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-done
 ---
 
 # Step 1: 階層 YAML（SSOT）と検査・配布スクリプト
@@ -105,6 +105,12 @@ status: ready
 - 注意: 今の design の lint は「reading 内・practice 内でそれぞれ一意、同じ slug の読み物とお題は同じ規模」（`check_slugs`）。3段にしても `workspace/{slug}/` はフラットなので、design の slug は design 全体で一意に保つ（読み物とお題の同名は同じトピックとみなす）。
 - 注意: Step1 では `sync` を実行してもサブモジュールにはコミットしない。生成コピーの書き出しとコミットは Step2・3 の最初に行う（サブモジュールの今の lint と食い違うため）。
 - 注意: 正本を直すたびに「`just sync` → サブモジュールでコミット・push → ルートで参照更新」が要る。ルート AGENTS.md に手順として書く。
+
+## 実行中に判明した変更
+
+- `requires` は承認済みの「木をまたぐ前提」だけを入れた。concepts 内のリンクは双方向が多く、単元内の並び順で足りるため。
+- 正本のトップレベルは `repos: {concepts|design}: domains: [ … units: [ … topics: [ … ]]]`。`former` は concepts が文字列、design が旧パスのリスト（answers は practice と同じなので書かない）。生成コピーは `former` を落とし、先頭に `repo:` を持つ。
+- Step1 の `just lint` は `curriculum.py check` だけ（`sync --check` は生成コピーをコミットする前は必ず失敗するため）。`sync --check` は Step3 の最後に `--paths` と一緒に足す（03 に反映済み）。
 
 ## ルール更新ポイント
 

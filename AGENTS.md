@@ -9,6 +9,13 @@
 - ルートの参照は、サブモジュール側で push 済みのコミットを指すようにする（未 push のコミットを指すと、ほかの人の `git submodule update` が失敗する）。
 - 4つの `AGENTS.md`（concepts・design・leet・zenn）の「共通ベースライン」節は同じ文面にする（正本は concepts）。変えるときは4つ揃えて直す。
 
+## 階層の正本
+
+- concepts・design のトピックの階層（分野 > 単元 > トピック）と学ぶ順・前提（`requires`）の正本は、ルートの `learning/curriculum.yaml`。
+- トピックの追加・移動・名前変更・並べ替えは、この正本を直して `just lint`（検査）→ `just sync`（各サブモジュールへ生成コピーを書き出す）の順に行う。
+- 生成コピー（`concepts/knowledge/curriculum.yaml`・`design/curriculum.yaml`）は手で直さない。
+- `just sync` のあと、各サブモジュールで生成コピー（と教材の移動）をコミット・push し、ルートで正本とサブモジュールの参照を更新してコミットする（「サブモジュールの扱い」）。
+
 ## プラン
 
 リポジトリをまたぐ作業のプランは `plans/AGENTS.md` に従い、ルートの `plans/` に置く。1つのサブモジュール内で済む作業のプランは、そのサブモジュールの `plans/` に置く。

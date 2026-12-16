@@ -14,7 +14,7 @@ status: ready
 - lint・ルール・`design-practice` スキルを新しいパスに合わせる。
 - Git 外のファイル（`deliverables/`・`img/*.preview.*`・`img/*.json`）を手で新しい位置へ移し、空になった旧 `{scale}/` フォルダを消す。
 - 正本に未登録の新しいお題の仮置き場 `practice/inbox/{slug}.md` を作る（lint は警告）。
-- 最後にルートの `just lint` に `curriculum.py check --paths` を足し、正本から `former` を消す。
+- 最後にルートの `just lint` に `curriculum.py check --paths` と `curriculum.py sync --check`（生成コピーが正本と一致するか。両サブモジュールに生成コピーがコミットされてから）を足し、正本から `former` を消す。
 
 ## 読むべきファイル・実行推奨Grep
 
