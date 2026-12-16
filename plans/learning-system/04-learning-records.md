@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: ready
+status: implementing-in-progress
 ---
 
 # Step 4: 学習記録の書式と learn.py

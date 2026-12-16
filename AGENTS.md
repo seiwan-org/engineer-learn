@@ -16,10 +16,16 @@
 - 生成コピー（`concepts/knowledge/curriculum.yaml`・`design/curriculum.yaml`）は手で直さない。
 - `just sync` のあと、各サブモジュールで生成コピー（と教材の移動）をコミット・push し、ルートで正本とサブモジュールの参照を更新してコミットする（「サブモジュールの扱い」）。
 
+## 学習記録
+
+- `learning/` は学習システムの置き場所（階層の正本・学習者ごとの記録・集計スクリプト）。記録を読み書きするときは [learning/AGENTS.md](learning/AGENTS.md) に従う。
+- 現状・次の題材・復習期限は `just status`・`just next`・`just due`、記録の検査は `just lint` に含む。
+
 ## プラン
 
 リポジトリをまたぐ作業のプランは `plans/AGENTS.md` に従い、ルートの `plans/` に置く。1つのサブモジュール内で済む作業のプランは、そのサブモジュールの `plans/` に置く。
 
 ## 置き場所
 
+- `learning/` は学習の階層の正本と学習記録（Git 管理）。学習者ごとのファイルを持つのはここだけ（理由は [learning/AGENTS.md](learning/AGENTS.md)）。
 - `temp/` は Git 外の一時置き場。編集・コミットしない。
