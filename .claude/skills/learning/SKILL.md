@@ -35,7 +35,7 @@ description: Runs the learning loop for this repository's concepts explanations 
 
    未読の章の名前は `learn.py status --json` の `records[].unread` に出る。
 3. 記録が無ければ `uv run -q learning/tools/learn.py start {ID}` で作る（プロフィールも無ければできる）。
-4. 正本に無いもの（`*/inbox/` の教材）は記録の対象外。本人にそう伝える。concepts の本文に残る design の旧パス（`reading/system/...` など）は辿らない。
+4. 正本に無いもの（`*/inbox/` の教材）は記録の対象外。本人にそう伝える。
 
 ## 1. 「読んだ」
 
