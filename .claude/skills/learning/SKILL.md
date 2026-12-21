@@ -1,7 +1,7 @@
 ---
 name: learning
 # 規約の正本: learning/AGENTS.md（記録の置き場所・frontmatter・本文の節・追記の作法・問題集の書き方）。このファイルには手順と判断だけを書く
-description: Runs the learning loop for this repository's concepts explanations and design readings/prompts from the root — records what the learner has read (read/level/last_studied in learning/topics/{repo}/{domain}/{unit}/{topic}/learners/{learner}.md), writes a 3–5 question free-text comprehension test into that record (reusing the topic's shared question bank first), grades the learner's answers with hints-first feedback and updates level/last_score/next_review via learn.py review, adds good questions and common mistakes to the shared topic README, and answers "what next / where am I" from learn.py next/status/due. Use when, with the engineer-learn root open, the learner says "読んだ", "〜まで読んだ", "テストして", "復習したい", "採点して", "次なに読む？", "今どこまで？", "復習ある？", or asks to start studying a concepts/design topic. Not for the browser quizzes of interactive-learning, and not usable when only a submodule is open.
+description: Runs the learning loop for this repository's concepts explanations and design readings/prompts from the root — records what the learner has read (read/level/last_studied in learning/topics/{repo}/{domain}/{unit}/{topic}/learners/{learner}.md), writes a 3–5 question comprehension test (all needed facts supplied, short worked answers; no essays, no multiple choice) into that record (reusing the topic's shared question bank first), grades the learner's answers with hints-first feedback and updates level/last_score/next_review via learn.py review, adds good questions and common mistakes to the shared topic README, and answers "what next / where am I" from learn.py next/status/due. Use when, with the engineer-learn root open, the learner says "読んだ", "〜まで読んだ", "テストして", "復習したい", "採点して", "次なに読む？", "今どこまで？", "復習ある？", or asks to start studying a concepts/design topic. Not for the browser quizzes of interactive-learning, and not usable when only a submodule is open.
 ---
 
 # learning
@@ -55,33 +55,45 @@ description: Runs the learning loop for this repository's concepts explanations 
 1. 記録の `## テスト` に、回答欄が空のままの回の設問があれば、新しく作らずそれを示す。
 2. 出題範囲は `read` にある章（復習なら全章）。本人が範囲を言えばそれに従う。
 3. 設問の材料は次の順に使う。
-   1. トピック共通 `learning/topics/{ID}/README.md` の `## 問題集`（そのまま、または言い回しを変えて再利用）
-   2. 足りなければ、範囲の章を開いて作る。章は見出し（`rg -n '^#' {章}`）を見て、問いにする節だけ読む。design の読み物は末尾の「## 問い」を優先する。
+   1. トピック共通 `learning/topics/{ID}/README.md` の `## 問題集`（そのまま、または言い回しを変えて再利用。手順4の検査に通らないものは、直してから使う）
+   2. 足りなければ、範囲の章を開いて作る。章は見出し（`rg -n '^#' {章}`）を見て、問いにする節だけ読む。design の読み物は末尾の「## 問い」を題材にし、手順4の形に作り替える。
    3. 前回の `## AI 講評` で弱かった点があれば1問入れる。
-4. 3〜5問、記述式。「〜とは何か」の暗記より、「なぜ」「どうなるか」「どちらを選ぶか」を説明させる問いにする。答えやヒントは設問に書かない。
-5. `## テスト` の末尾（`## AI 講評` の前）に次の形で書く。同じ日の2回目は `### {今日}（2回目）`。
+4. **[references/questions.md](references/questions.md) を必ず読んでから**、3〜5問作る。覚えているかではなく、仕組みが分かっているかを試す。
+   - 形は「資料 → 作業 → 答え」。解くのに要る事実は全部 `資料` に載せ、`作業` で追跡・見積もり・修正のどれかをしてもらう。答えは数・順番・番号の列・直した SQL など、短くて1つに決まるものにする。
+   - 説明文を書かせる問い、名前だけ出して仕様を聞く問い、選択式・○×・二択は出さない。
+   - 見本と同じ細かさの具体的な資料（行の中身・ページの中身・時刻・数値）を置く。
+   - 1問ずつ、同ファイルの「書き込む前の検査」4項目を通す。通らない問いは作り直す。
+5. `## テスト` の末尾（`## AI 講評` の前）に次の形で書く。同じ日の2回目は `### {今日}（2回目）`。正解は書かない。
 
    ```markdown
    ### 2026-12-16
 
-   範囲: 01-basics.md〜03-covering.md
+   範囲: 01-basics.md〜03-covering.md（教材を見ながら解いてよい）
 
-   #### Q1. {設問}
+   #### Q1. {短い題}
+
+   資料:
+
+   {表・図・箇条書き。解くのに要る事実を全部}
+
+   作業:
+
+   - (a) {手を動かす作業}
+   - (b) {条件を1つ変えた作業}
 
    回答:
 
-   #### Q2. {設問}
-
-   回答:
+   - (a)
+   - (b)
    ```
 
 6. 本人に「`回答:` の下に書いて『採点して』と言ってください」と伝える。チャットで答えが返ってきたら、その文面を言い換えずに該当の `回答:` の下へ写してから採点する。
 
 ## 3. 「採点して」
 
-1. `## テスト` の最新の回と回答を読む。空欄の設問は不正解として扱うか、続きを書くかを本人に聞く。
-2. 採点の根拠として、範囲の章の該当の節だけ開く。問題集にある設問は「採点の観点」を使う。
-3. 設問ごとに ○（観点を満たす）・△（方向は合うが要点が欠ける）・×（誤り・空欄）を付ける。**正答数は ○=1・△=0.5・×=0 の合計**（0.5 刻み。例: ○3・△1・×1 なら `3.5/5`）。
+1. `## テスト` の最新の回と回答を読む。空欄の設問は不正解として扱うか、続きを書くかを本人に聞く。資料の不足など設問の不備で答えられなかった問いは、不正解にせず採点から外し（問題数にも数えない）、「2. テストして」の手順4に沿って作り直した問いを新しい回として足す。
+2. 採点の根拠として、範囲の章の該当の節だけ開く。問題集にある設問は「正解」と「誤答 → 誤解」を使う。それ以外は、資料から自分で解き直して正解を確かめる。
+3. 設問ごとに ○（小問がすべて正解）・△（一部が正解）・×（すべて誤り・空欄）を付ける。説明が無いことや言葉づかいでは減点しない。誤答は、どの誤解から出た答えかを見て講評に使う。**正答数は ○=1・△=0.5・×=0 の合計**（0.5 刻み。例: ○3・△1・×1 なら `3.5/5`）。
 4. `uv run -q learning/tools/learn.py review {正答数}/{問題数} --json` を実行し、frontmatter を直す。
    - `last_score`: `"{正答数}/{問題数}"`（引用符付き。例: `"3.5/5"`）、`next_review`: 出力の `next_review`、`last_studied`: 今日。
    - `level`: `level_up` が true でいまが 1 なら 2。false なら上げない。下げもしない。読みかけ（level 0）の途中テストでは上げない（全章を読んで level 1 になってから、改めてテストする）。
@@ -100,7 +112,7 @@ description: Runs the learning loop for this repository's concepts explanations 
 
    △・× には答えを書かず、ヒントと読み直す章・節を示す。本人が「答えを見たい」と言ったら、そのときに同じ日付の下へ答えを足す。
 6. トピック共通 README に書き足す（[learning/AGENTS.md](../../../learning/AGENTS.md)「トピック共通の記録」）。
-   - `## 問題集`: 新しく作った設問のうち、範囲が明確で採点の観点を書ける良い問いだけ。`### {短い題}` の下に設問文・出典の章・採点の観点。既にある設問は足さない。
+   - `## 問題集`: 新しく作った設問のうち、手順4の検査に通った問いだけ。`### {短い題}` の下に資料・作業・出典の章・正解・誤答 → 誤解。既にある設問は足さない。
    - `## よくあるつまずき`: ×・△ の原因が、ほかの人もしそうな誤解なら一般化して1行。個人名・本人の回答の引用は書かない。
    - 末尾に足すだけで並べ替えない。`updated` を今日に、`authors` に自分（`git config user.name`）が無ければ足す。
 7. 結果を本人に短く伝え、次の一手を1つ提案する（× の章を読み直す・次のトピック・design ならお題）。
